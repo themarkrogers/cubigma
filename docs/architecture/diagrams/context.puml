@@ -1,0 +1,15 @@
+@startuml context
+!include <C4/C4_Context>
+
+title Cubigma - System Context
+
+Person(user, "Correspondent", "Shares a key phrase and machine settings with a recipient")
+
+System(cubigma, "Cubigma", "Python library and interactive scripts for trio-based Playfair-cube encryption, with optional PNG steganography")
+
+System_Ext(png, "PNG image file", "Carrier image supplied by the user when steganography is enabled")
+
+Rel(user, cubigma, "Configures machine, encrypts or decrypts messages")
+Rel(cubigma, png, "Embeds or extracts encrypted chunks when steganography is used")
+
+@enduml

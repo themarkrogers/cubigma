@@ -1,0 +1,28 @@
+@startuml components
+!include <C4/C4_Component>
+
+title Cubigma - Package Components
+
+Container_Boundary(pkg, "cubigma package") {
+    Component(cli_cipher, "cubigma.py", "Python", "Cubigma machine API and interactive encrypt/decrypt entrypoint")
+    Component(cli_stego, "encrypt_and_stegano.py", "Python", "Orchestrates encryption plus image embed/extract")
+    Component(stego, "steganography.py", "Python", "Embeds and reads symbol chunks in PNG pixels")
+    Component(utils, "utils.py", "Python", "Config loading, cuboid/rotor/reflector/plugboard helpers, trio prep, coordinate transforms")
+    Component(core, "core.py", "Python", "Key strengthening and deterministic randomness")
+    Component(sbox, "generate_s_box.py", "Python", "Experimental S-box generation and strength probing")
+    ComponentDb(alphabet, "characters.txt", "Symbol alphabet loaded into playfair cubes")
+    ComponentDb(config, "config.json", "Runtime machine settings for interactive runs")
+}
+
+Rel(cli_cipher, utils, "Uses")
+Rel(cli_cipher, core, "Uses")
+Rel(cli_stego, cli_cipher, "Uses Cubigma")
+Rel(cli_stego, stego, "Embeds or extracts chunks")
+Rel(cli_stego, utils, "Uses")
+Rel(utils, core, "Uses")
+Rel(cli_cipher, alphabet, "Reads symbols")
+Rel(cli_cipher, config, "Reads via utils when run interactively")
+Rel(cli_stego, config, "Reads via utils when run interactively")
+Rel(sbox, alphabet, "Reads a fixed-size symbol subset")
+
+@enduml

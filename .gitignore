@@ -10,3 +10,5 @@ venv
 htmlcov
 
 cubigma/cube.txt
+
+.cursor/
