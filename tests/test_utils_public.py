@@ -1,5 +1,3 @@
-# pylint: disable=missing-function-docstring, missing-module-docstring, missing-class-docstring
-
 from unittest.mock import patch, MagicMock
 import json
 import unittest
@@ -124,7 +122,6 @@ class TestGenerateCubeFromSymbols(unittest.TestCase):
 
 
 class TestGeneratePlugboard(unittest.TestCase):
-
     @patch("cubigma.utils.split_to_human_readable_symbols")
     def test_valid_plugboard_values(self, mock_split):
         # Arrange
@@ -193,7 +190,6 @@ class TestGeneratePlugboard(unittest.TestCase):
 
 
 class TestGenerateReflector(unittest.TestCase):
-
     def setUp(self):
         self.symbols = ["A", "B", "C", "D", "E", "F"]
 
@@ -390,7 +386,6 @@ class TestGenerateRotors(unittest.TestCase):
 
 
 class TestGetCharsForCoordinates(unittest.TestCase):
-
     def test_get_chars_for_valid_coordinates(self):
         # Arrange
         test_rotor = [[["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"]]]
@@ -690,7 +685,6 @@ class TestParseArguments(unittest.TestCase):
 
 
 class TestPrepStringForEncrypting(unittest.TestCase):
-
     def _fake_pad_chunk_with_rand_pad_symbols(self, chunk):
         """
         Mock implementation of the pad_chunk_with_rand_pad_symbols function
@@ -1036,7 +1030,6 @@ class TestSanitizeFunction(unittest.TestCase):
 
 
 class TestSplitToHumanReadableSymbols(unittest.TestCase):
-
     def test_valid_input(self):
         """Test valid input with exactly 4 human-discernible symbols."""
         self.assertEqual(split_to_human_readable_symbols("b̂c̃d̄"), ["b̂", "c̃", "d̄"])
@@ -1099,9 +1092,6 @@ class TestUserPerceivedLength(unittest.TestCase):
         self.assertEqual(_user_perceived_length("hello🙂"), 6)
         self.assertEqual(_user_perceived_length("🙂á"), 2)
         self.assertEqual(_user_perceived_length("🙂👩‍❤️‍💋‍👨"), 2)
-
-
-# pylint: enable=missing-function-docstring, missing-module-docstring, missing-class-docstring
 
 
 if __name__ == "__main__":

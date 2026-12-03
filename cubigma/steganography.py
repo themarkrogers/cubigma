@@ -5,6 +5,7 @@ This is usually done after encrypting a message with Cubigma.
 
 import math
 import os
+from typing import cast
 
 from PIL import Image
 
@@ -12,11 +13,6 @@ from PIL import Image
 def _encode_character(pixel: tuple[int, int, int], char: str) -> tuple[int, int, int]:
     # Helper function to encode a character into the least significant bit of a pixel
     ascii_val = ord(char)  # Ranges from 000006 to 129782
-    old_encode_val = (
-        (pixel[0] & ~1) | ((ascii_val >> 2) & 1),
-        (pixel[1] & ~1) | ((ascii_val >> 1) & 1),
-        (pixel[2] & ~1) | (ascii_val & 1),
-    )
     ascii_str = str(ascii_val).zfill(6)
     assert len(ascii_str) == 6, f"Unexpected ASCII number found for symbol: {char}"
     r_val = int(ascii_str[0:2])
@@ -33,7 +29,6 @@ def _embed_square(start_x: int, start_y: int, chunk: str, square_size: int, pixe
             if idx < len(chunk):
                 new_pixel_value = _encode_character(pixels[x, y], chunk[idx])
                 pixels[x, y] = new_pixel_value
-                decoded_character = _decode_character(new_pixel_value)
                 idx += 1
     return pixels
 
@@ -110,9 +105,6 @@ def embed_chunks(encrypted_chunks: list[str], original_image_filepath: str) -> N
 
 def _decode_character(pixel: tuple[int, int, int]) -> str:
     # Helper function to decode a character from the least significant bit of a pixel
-
-    ascii_val = ((pixel[0] & 1) << 2) | ((pixel[1] & 1) << 1) | (pixel[2] & 1)
-    old_decode_val = chr(ascii_val)
 
     r_val = str(pixel[0]).zfill(2)
     g_val = str(pixel[1]).zfill(2)
@@ -197,12 +189,14 @@ def encode_image(image_path: str, output_path: str, message: str) -> None:
         raise ValueError("Image mode must be RGB")
 
     pixels = image.load()
+    if pixels is None:
+        raise ValueError("Unable to load image pixels")
     binary_message = "".join(f"{ord(c):08b}" for c in message) + "00000000"
     binary_index = 0
 
     for y in range(image.height):
         for x in range(image.width):
-            r, g, b = pixels[x, y]
+            r, g, b = cast(tuple[int, int, int], pixels[x, y])
 
             if binary_index < len(binary_message):
                 r = (r & ~1) | int(binary_message[binary_index])
@@ -233,11 +227,13 @@ def decode_image(image_path: str) -> str:
         raise ValueError("Image mode must be RGB")
 
     pixels = image.load()
+    if pixels is None:
+        raise ValueError("Unable to load image pixels")
     binary_message = ""
 
     for y in range(image.height):
         for x in range(image.width):
-            r, g, b = pixels[x, y]
+            r, g, b = cast(tuple[int, int, int], pixels[x, y])
             binary_message += str(r & 1)
             binary_message += str(g & 1)
             binary_message += str(b & 1)

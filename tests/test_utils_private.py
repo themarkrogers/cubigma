@@ -1,5 +1,3 @@
-# pylint: disable=missing-function-docstring, missing-module-docstring, missing-class-docstring
-
 from copy import deepcopy
 from unittest.mock import patch
 import unittest
@@ -580,9 +578,6 @@ class TestShuffleCubeWithKeyPhrase(unittest.TestCase):
         # Assert
         self.assertEqual(self.orig_cube, orig_cube_copy)
         mock_shuffle.assert_called_once_with(f"{self.key_phrase_1}|{42}", expected_cube)
-
-
-# pylint: enable=missing-function-docstring, missing-module-docstring, missing-class-docstring
 
 
 if __name__ == "__main__":

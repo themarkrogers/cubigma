@@ -24,11 +24,10 @@ You are in the right place if you want to:
 
 ## Run it
 
+Requires [uv](https://docs.astral.sh/uv/) and Python `>=3.13`.
+
 ```bash
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-pip install -e .
+make install
 ```
 
 Copy `cubigma/config.json` to `config.json` in your working directory, point `Cubigma` at
@@ -49,6 +48,7 @@ Developer checks:
 ```bash
 make test
 make lint
+make format
 ```
 
 ## How it works

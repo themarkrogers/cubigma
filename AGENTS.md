@@ -9,18 +9,19 @@ parallel representations of rotors, keys, or steganography chunks.
 
 ## Commands
 
+Requires [uv](https://docs.astral.sh/uv/) and Python `>=3.13`.
+
 | Task | Command |
 | --- | --- |
-| Install deps | `pip install -r requirements.txt` and `pip install -e .` |
+| Install deps | `make install` (`uv sync --group dev`) |
 | Test + coverage summary | `make test` |
 | HTML coverage | `make coverage-html` |
-| Lint | `make lint` |
-| Format | `make format` |
+| Lint | `make lint` (`ruff check` + `mypy`) |
+| Format | `make format` (`ruff format`) |
 | Generate architecture diagrams | `make diagrams` |
 
-CI (`.github/workflows/python-app.yml`) runs `coverage run -m unittest discover` then
-`coverage report`. Prefer the `make` targets above rather than inventing `xcodebuild` or other
-unrelated project commands.
+CI (`.github/workflows/python-app.yml`) installs with `make install` then runs `make test`. Prefer
+the `make` targets above rather than inventing `xcodebuild` or other unrelated project commands.
 
 ## Repository map
 
@@ -73,7 +74,7 @@ Responsibility ownership:
 
 ## Implementation notes
 
-* Line length is 120 (`pyproject.toml` / `setup.cfg` / `.pylintrc`).
+* Line length is 120 (`[tool.ruff]` in `pyproject.toml`).
 * Public package imports use the `cubigma.*` form. Commented alternate local imports exist for
   manual debugging; do not "clean those up" without checking call/test impact.
 * `cubigma/sbox.json` is a large generated artifact from the experimental S-box path; do not treat

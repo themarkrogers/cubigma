@@ -1,4 +1,4 @@
-""" Useful shared utilities for the cubigma project. """
+"""Useful shared utilities for the cubigma project."""
 
 from copy import deepcopy
 from itertools import chain
@@ -128,9 +128,10 @@ def _read_and_validate_config(mode: str = "") -> tuple[int, int, list[int], str,
         seen_rotor_values.append(rotor_item)
 
     if not mode:
-        mode = config.get("ENCRYPT_OR_DECRYPT", None)
-        if mode is None:
+        configured_mode = config.get("ENCRYPT_OR_DECRYPT", None)
+        if configured_mode is None:
             raise ValueError("ENCRYPT_OR_DECRYPT not found in config.json")
+        mode = configured_mode
     if not isinstance(mode, str):
         raise ValueError("ENCRYPT_OR_DECRYPT (in config.json) must be a string")
     if mode.upper() not in ["ENCRYPT", "DECRYPT"]:

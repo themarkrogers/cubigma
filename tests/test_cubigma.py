@@ -1,5 +1,3 @@
-# pylint: disable=missing-function-docstring, missing-module-docstring, missing-class-docstring
-
 from unittest.mock import patch, mock_open, MagicMock
 import unittest
 
@@ -10,7 +8,6 @@ from cubigma.cubigma import NOISE_SYMBOL, Cubigma, main
 
 
 class TestGetEncryptedLetterTrio(unittest.TestCase):
-
     def test_get_encrypted_letter_trio(self):
         # Arrange
         cubigma = Cubigma()
@@ -26,15 +23,15 @@ class TestGetEncryptedLetterTrio(unittest.TestCase):
         expected_middle_str = "bop"
         mock_run_trio_through_rotors = MagicMock()
         mock_run_trio_through_rotors.side_effect = [expected_str_1, expected_result]
-        cubigma._run_trio_through_rotors = mock_run_trio_through_rotors  # pylint:disable=W0212
+        cubigma._run_trio_through_rotors = mock_run_trio_through_rotors
         mock_run_trio_through_reflector = MagicMock()
         mock_run_trio_through_reflector.return_value = expected_middle_str
-        cubigma._run_trio_through_reflector = mock_run_trio_through_reflector  # pylint:disable=W0212
+        cubigma._run_trio_through_reflector = mock_run_trio_through_reflector
         test_key_phrase = "foo"
-        cubigma._num_trios_encoded = 42  # pylint:disable=W0212
+        cubigma._num_trios_encoded = 42
 
         # Act
-        result = cubigma._get_encrypted_letter_trio(test_char_trio, test_key_phrase, True)  # pylint:disable=W0212
+        result = cubigma._get_encrypted_letter_trio(test_char_trio, test_key_phrase, True)
 
         # Assert
         self.assertEqual(expected_result, result)
@@ -138,7 +135,7 @@ class TestReadCharactersFile(unittest.TestCase):
 
         # Act
         cubigma = Cubigma("characters.txt", "")
-        result = cubigma._read_characters_file(self.cube_length)  # pylint:disable=W0212
+        result = cubigma._read_characters_file(self.cube_length)
 
         # Assert
         expected_symbols = list(reversed(mock_data_array))
@@ -164,7 +161,7 @@ class TestReadCharactersFile(unittest.TestCase):
         mock_split.side_effect = symbols_array
 
         # Act
-        result = cubigma._read_characters_file(self.cube_length)  # pylint:disable=W0212
+        result = cubigma._read_characters_file(self.cube_length)
 
         # Assert
         self.assertEqual(expected_data, result)
@@ -182,7 +179,7 @@ class TestReadCharactersFile(unittest.TestCase):
         # Act & Assert
         with self.assertRaises(FileNotFoundError):
             cubigma = Cubigma("missing.txt", "")
-            cubigma._read_characters_file(self.cube_length)  # pylint:disable=W0212
+            cubigma._read_characters_file(self.cube_length)
         mock_sanitize.assert_not_called()
         mock_split.assert_not_called()
 
@@ -200,7 +197,7 @@ class TestReadCharactersFile(unittest.TestCase):
         # Act & Assert
         with self.assertRaises(ValueError) as context:
             cubigma = Cubigma("characters.txt", "")
-            cubigma._read_characters_file(test_cube_length)  # pylint:disable=W0212
+            cubigma._read_characters_file(test_cube_length)
         self.assertIn("Not enough symbols are prepared", str(context.exception))
         mock_sanitize.assert_not_called()
         mock_split.assert_not_called()
@@ -228,7 +225,7 @@ class TestReadCharactersFile(unittest.TestCase):
         # Act & Assert
         # with patch("builtins.print") as mock_print:
         cubigma = Cubigma("characters.txt", "")
-        result = cubigma._read_characters_file(self.cube_length)  # pylint:disable=W0212
+        result = cubigma._read_characters_file(self.cube_length)
         assert len(result) == num_of_symbols
         mock_print.assert_called_once()
         assert mock_sanitize.call_count == len(mock_data_array)
@@ -252,7 +249,7 @@ class TestReadCharactersFile(unittest.TestCase):
 
         # Act
         cubigma = Cubigma("characters.txt", "")
-        result = cubigma._read_characters_file(self.cube_length)  # pylint:disable=W0212
+        result = cubigma._read_characters_file(self.cube_length)
 
         # Assert
         expected_symbols = list(reversed(mock_data_array))
@@ -280,7 +277,7 @@ class TestRunMessageThroughPlugboard(unittest.TestCase):
         cubigma.plugboard = self.test_plugboard
 
         # Act
-        result = cubigma._run_message_through_plugboard(message)  # pylint:disable=W0212
+        result = cubigma._run_message_through_plugboard(message)
 
         # Assert
         self.assertEqual(result, expected_result)
@@ -293,7 +290,7 @@ class TestRunMessageThroughPlugboard(unittest.TestCase):
         cubigma.plugboard = self.test_plugboard
 
         # Act
-        result = cubigma._run_message_through_plugboard(message)  # pylint:disable=W0212
+        result = cubigma._run_message_through_plugboard(message)
 
         # Assert
         self.assertEqual(result, expected_result)
@@ -306,7 +303,7 @@ class TestRunMessageThroughPlugboard(unittest.TestCase):
         cubigma.plugboard = self.test_plugboard
 
         # Act
-        result = cubigma._run_message_through_plugboard(message)  # pylint:disable=W0212
+        result = cubigma._run_message_through_plugboard(message)
 
         # Assert
         self.assertEqual(result, expected_result)
@@ -319,7 +316,7 @@ class TestRunMessageThroughPlugboard(unittest.TestCase):
         cubigma.plugboard = self.test_plugboard
 
         # Act
-        result = cubigma._run_message_through_plugboard(message)  # pylint:disable=W0212
+        result = cubigma._run_message_through_plugboard(message)
 
         # Assert
         self.assertEqual(result, expected_result)
@@ -332,14 +329,13 @@ class TestRunMessageThroughPlugboard(unittest.TestCase):
         cubigma.plugboard = self.test_plugboard
 
         # Act
-        result = cubigma._run_message_through_plugboard(message)  # pylint:disable=W0212
+        result = cubigma._run_message_through_plugboard(message)
 
         # Assert
         self.assertEqual(result, expected_result)
 
 
 class TestRunTrioThroughReflector(unittest.TestCase):
-
     @patch("cubigma.cubigma.split_to_human_readable_symbols")
     @patch("cubigma.cubigma.get_hash_of_string_in_bytes")
     def test_deterministic_output(self, mock_get_hash, mock_split):
@@ -356,8 +352,8 @@ class TestRunTrioThroughReflector(unittest.TestCase):
         mock_get_hash.side_effect = ["XYZ", "XYZ"]
 
         # Act
-        result1 = cubigma._run_trio_through_reflector(char_trio, test_key, test_num_trios)  # pylint:disable=W0212
-        result2 = cubigma._run_trio_through_reflector(char_trio, test_key, test_num_trios)  # pylint:disable=W0212
+        result1 = cubigma._run_trio_through_reflector(char_trio, test_key, test_num_trios)
+        result2 = cubigma._run_trio_through_reflector(char_trio, test_key, test_num_trios)
 
         # Assert
         self.assertEqual(result1, result2, "The function should produce consistent output for the same inputs.")
@@ -383,8 +379,8 @@ class TestRunTrioThroughReflector(unittest.TestCase):
     #     mock_get_hash.side_effect = ["XYZ", "123"]
     #
     #     # Act
-    #     result1 = cubigma._run_trio_through_reflector(char_trio, test_key, test_num_trios_1)  # pylint:disable=W0212
-    #     result2 = cubigma._run_trio_through_reflector(char_trio, test_key, test_num_trios_2)  # pylint:disable=W0212
+    #     result1 = cubigma._run_trio_through_reflector(char_trio, test_key, test_num_trios_1)
+    #     result2 = cubigma._run_trio_through_reflector(char_trio, test_key, test_num_trios_2)
     #
     #     # Assert
     #     self.assertNotEqual(result1, result2, "Different inputs should produce different outputs.")
@@ -406,7 +402,7 @@ class TestRunTrioThroughReflector(unittest.TestCase):
     #     mock_reflector = {"a": "Z", "b": "Y", "c": "X"}
     #     cubigma.reflector = mock_reflector
     #
-    #     result = cubigma._run_trio_through_reflector(  # pylint:disable=W0212
+    #     result = cubigma._run_trio_through_reflector(
     #         char_trio, strengthened_key_phrase, num_of_encoded_trios
     #     )
     #     self.assertEqual(sorted(expected_result), sorted(result), "Output should be a permutation of the input trio.")
@@ -423,7 +419,7 @@ class TestRunTrioThroughReflector(unittest.TestCase):
     #     mock_reflector = {"a": "Z", "b": "Y", "c": "X", "d": "W"}
     #     cubigma.reflector = mock_reflector
     #
-    #     result = cubigma._run_trio_through_reflector(  # pylint:disable=W0212
+    #     result = cubigma._run_trio_through_reflector(
     #         char_trio, strengthened_key_phrase, num_of_encoded_trios
     #     )
     #     self.assertEqual(
@@ -439,7 +435,7 @@ class TestRunTrioThroughReflector(unittest.TestCase):
     #     cubigma.reflector = mock_reflector
     #
     #     with self.assertRaises(ValueError):
-    #         cubigma._run_trio_through_reflector("abc", "key", 42)  # pylint:disable=W0212
+    #         cubigma._run_trio_through_reflector("abc", "key", 42)
     #
     # @patch("cubigma.cubigma.split_to_human_readable_symbols")
     # @patch("cubigma.cubigma.get_hash_of_string_in_bytes")
@@ -453,13 +449,12 @@ class TestRunTrioThroughReflector(unittest.TestCase):
     #     cubigma.reflector = mock_reflector
     #
     #     with self.assertRaises(KeyError):
-    #         cubigma._run_trio_through_reflector(  # pylint:disable=W0212
+    #         cubigma._run_trio_through_reflector(
     #             char_trio, strengthened_key_phrase, num_of_encoded_trios
     #         )
 
 
 class TestRunTrioThroughRotors(unittest.TestCase):
-
     @patch("cubigma.cubigma.get_symbol_for_coordinates")
     @patch("cubigma.cubigma.get_encrypted_coordinates")
     @patch("cubigma.cubigma.split_to_human_readable_symbols")
@@ -497,7 +492,7 @@ class TestRunTrioThroughRotors(unittest.TestCase):
         key_phrase = "testkey"
 
         # Act
-        result = cubigma_instance._run_trio_through_rotors(char_trio, rotors, key_phrase, True)  # pylint:disable=W0212
+        result = cubigma_instance._run_trio_through_rotors(char_trio, rotors, key_phrase, True)
 
         # Assert
         self.assertEqual(result, expected_result)
@@ -562,7 +557,7 @@ class TestRunTrioThroughRotors(unittest.TestCase):
         key_phrase = "testkey"
 
         # Act
-        result = cubigma_instance._run_trio_through_rotors(char_trio, rotors, key_phrase, False)  # pylint:disable=W0212
+        result = cubigma_instance._run_trio_through_rotors(char_trio, rotors, key_phrase, False)
 
         # Assert
         self.assertEqual(result, expected_result)
@@ -611,7 +606,7 @@ class TestRunTrioThroughRotors(unittest.TestCase):
 
         # Act & Assert
         with self.assertRaises(KeyError):
-            cubigma_instance._run_trio_through_rotors(char_trio, rotors, key_phrase, True)  # pylint:disable=W0212
+            cubigma_instance._run_trio_through_rotors(char_trio, rotors, key_phrase, True)
         assert mock_step_rotor.call_count == 1
         mock_step_rotor.assert_any_call(rotors[0], 0, key_phrase)
         assert mock_split.call_count == 1
@@ -644,7 +639,7 @@ class TestRunTrioThroughRotors(unittest.TestCase):
         key_phrase = "testkey"
 
         # Act
-        result = cubigma_instance._run_trio_through_rotors(char_trio, rotors, key_phrase, True)  # pylint:disable=W0212
+        result = cubigma_instance._run_trio_through_rotors(char_trio, rotors, key_phrase, True)
 
         # Assert
         self.assertEqual(result, expected_result)
@@ -658,7 +653,6 @@ class TestRunTrioThroughRotors(unittest.TestCase):
 
 
 class TestStepRotor(unittest.TestCase):
-
     @patch("cubigma.cubigma.rotate_slice_of_cube")
     def test_step_rotor(self, mock_rotate):
         # Arrange
@@ -690,7 +684,6 @@ class TestStepRotor(unittest.TestCase):
 
 
 class TestDecodeString(unittest.TestCase):
-
     def test_decode_string_before_machine_prepared(self):
         # Arrange
         cubigma = Cubigma()
@@ -714,7 +707,7 @@ class TestDecodeString(unittest.TestCase):
         mock_encode_string = MagicMock()
         mock_encode_string.return_value = "tcp"
         cubigma.encode_string = mock_encode_string
-        cubigma._is_machine_prepared = True  # pylint:disable=W0212
+        cubigma._is_machine_prepared = True
         expected_return_value = "bla"
         test_key = "testkey1"
 
@@ -730,7 +723,6 @@ class TestDecodeString(unittest.TestCase):
 
 
 class TestDecryptMessage(unittest.TestCase):
-
     @patch("cubigma.cubigma.split_to_human_readable_symbols")
     def test_decrypt_message_not_prepared(self, mock_split):
         """Test decrypt_message with valid inputs and a prepared machine."""
@@ -756,7 +748,7 @@ class TestDecryptMessage(unittest.TestCase):
         mock_data = ["DEC", "RYP", "TED"]
         expected_output = "".join(mock_data)
         cubigma = Cubigma()
-        cubigma._is_machine_prepared = True  # pylint:disable=W0212
+        cubigma._is_machine_prepared = True
         mock_decode = MagicMock()
         mock_decode.side_effect = mock_data
         cubigma.decode_string = mock_decode
@@ -781,7 +773,7 @@ class TestDecryptMessage(unittest.TestCase):
         mock_data = ["DEC", "foo1" + NOISE_SYMBOL, "RYP", "foo2" + NOISE_SYMBOL, "TED", "foo3" + NOISE_SYMBOL]
         expected_output = "DECRYPTED"
         cubigma = Cubigma()
-        cubigma._is_machine_prepared = True  # pylint:disable=W0212
+        cubigma._is_machine_prepared = True
         mock_decode = MagicMock()
         mock_decode.side_effect = mock_data
         cubigma.decode_string = mock_decode
@@ -816,7 +808,6 @@ class TestDecryptMessage(unittest.TestCase):
 
 
 class TestEncodeMessage(unittest.TestCase):
-
     @patch("cubigma.cubigma.split_to_human_readable_symbols")
     @patch("cubigma.cubigma._user_perceived_length")
     def test_encode_string_machine_not_prepared(self, mock_length, mock_split):
@@ -839,11 +830,11 @@ class TestEncodeMessage(unittest.TestCase):
         sanitized_message = "ABCDEF"  # Example sanitized message
         key_phrase = "SECRET"
         instance = Cubigma()
-        instance._is_machine_prepared = True  # pylint:disable=W0212
+        instance._is_machine_prepared = True
         mock_data = ["UVW", "XYZ"]
         mock_get_encrypted_letter_trio = MagicMock()
         mock_get_encrypted_letter_trio.side_effect = mock_data
-        instance._get_encrypted_letter_trio = mock_get_encrypted_letter_trio  # pylint:disable=W0212
+        instance._get_encrypted_letter_trio = mock_get_encrypted_letter_trio
         expected_result = "".join(mock_data)
         mock_length.return_value = len(sanitized_message)
         mock_split.return_value = ["A", "B", "C", "D", "E", "F"]
@@ -866,7 +857,7 @@ class TestEncodeMessage(unittest.TestCase):
         sanitized_message = "ABCDEFGH"  # Invalid length (not divisible by LENGTH_OF_TRIO)
         key_phrase = "SECRET"
         instance = Cubigma()
-        instance._is_machine_prepared = True  # pylint:disable=W0212
+        instance._is_machine_prepared = True
         mock_length.return_value = len(sanitized_message)
 
         # Act & Assert
@@ -877,7 +868,6 @@ class TestEncodeMessage(unittest.TestCase):
 
 
 class TestEncryptMessage(unittest.TestCase):
-
     @patch("cubigma.cubigma.prep_string_for_encrypting")
     def test_encrypt_message_before_machine_prepared(self, mock_prep_string_for_encrypting):
         # Arrange
@@ -901,7 +891,7 @@ class TestEncryptMessage(unittest.TestCase):
         rotated_string_2 = "mno"
         test_key = "key_phrase_1"
         cubigma = Cubigma()
-        cubigma._is_machine_prepared = True  # pylint:disable=W0212
+        cubigma._is_machine_prepared = True
         mock_prep_string_for_encrypting.return_value = prepped_string
         mock_encode_string = MagicMock()
         mock_encode_string.return_value = encoded_string
@@ -923,13 +913,12 @@ class TestEncryptMessage(unittest.TestCase):
 
 
 class TestPrepareMachine(unittest.TestCase):
-
     def configure(self, mock_strengthen_key, mock_split, mock_generate_rotors, mock_gen_cube):
         cubigma = Cubigma()
         mock_read_characters_file = MagicMock()
         mock_symbols = ["a", "b"]
         mock_read_characters_file.return_value = mock_symbols
-        cubigma._read_characters_file = mock_read_characters_file  # pylint:disable=W0212
+        cubigma._read_characters_file = mock_read_characters_file
         mock_cube = ["A", "C"]
         mock_encoded_strengthened_key = "1"
         expected_salt = "2"
@@ -983,9 +972,9 @@ class TestPrepareMachine(unittest.TestCase):
         mock_gen_plugboard,
         plugboard_values,
     ):
-        self.assertTrue(cubigma._is_machine_prepared)  # pylint:disable=W0212
-        self.assertTrue(cubigma._is_using_steganography)  # pylint:disable=W0212
-        self.assertEqual(cubigma._is_using_steganography, should_use_steganography)  # pylint:disable=W0212
+        self.assertTrue(cubigma._is_machine_prepared)
+        self.assertTrue(cubigma._is_using_steganography)
+        self.assertEqual(cubigma._is_using_steganography, should_use_steganography)
         self.assertEqual(expected_salt, result_salt)
         mock_read_characters_file.assert_called_once_with(cube_length)
         mock_split.assert_called_once_with(mock_encoded_strengthened_key, expected_number_of_graphemes=44)
@@ -1164,7 +1153,7 @@ class TestPrepareMachine(unittest.TestCase):
         mock_read_characters_file = MagicMock()
         mock_symbols = ["a", "b"]
         mock_read_characters_file.return_value = mock_symbols
-        cubigma._read_characters_file = mock_read_characters_file  # pylint:disable=W0212
+        cubigma._read_characters_file = mock_read_characters_file
         mock_encoded_strengthened_key = "1"
         mock_encoded_strengthened_key_encoded = mock_encoded_strengthened_key.encode("utf-8")
         mock_salt_encoded = "2".encode("utf-8")
@@ -1275,9 +1264,6 @@ class TestMainFunction(unittest.TestCase):
                 main()
 
             self.assertEqual(str(context.exception), "Unexpected mode!")
-
-
-# pylint: enable=missing-function-docstring, missing-module-docstring, missing-class-docstring
 
 
 if __name__ == "__main__":

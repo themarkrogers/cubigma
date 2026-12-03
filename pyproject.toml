@@ -1,2 +1,60 @@
-[tool.black]
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cubigma"
+version = "0.1.0"
+description = "This library implements a 3-dimensional playfair cipher with augmented encryption logic."
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Mark Rogers", email = "cubigma@titanminds.com" },
+]
+requires-python = ">=3.13"
+keywords = ["development"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security :: Cryptography",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "pillow==13.0.0",
+    "regex==2026.12.2",
+]
+
+[project.urls]
+Homepage = "https://pypi.org/project/cubigma"
+
+[dependency-groups]
+dev = [
+    "coverage==7.18.0",
+    "mypy==2.4.1",
+    "ruff",
+    "types-regex==2026.11.30.20261201",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["cubigma"]
+
+[tool.ruff]
 line-length = 120
+exclude = [
+    ".git",
+    "__pycache__",
+    "venv",
+    ".venv",
+    "htmlcov",
+    ".ruff_cache",
+]
+
+[tool.ruff.lint]
+# Match the former flake8 surface (pycodestyle + pyflakes). Broader Ruff rule families would force
+# unrelated modernization of cipher code outside this tooling ticket.
+select = ["E", "W", "F"]

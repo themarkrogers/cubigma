@@ -1,5 +1,3 @@
-# pylint: disable=missing-function-docstring, missing-module-docstring, missing-class-docstring
-
 from unittest.mock import patch, MagicMock
 import base64
 import os
@@ -17,7 +15,6 @@ from cubigma.core import (
 
 
 class TestGetIndependentlyDeterministicRandomRotorInfo(unittest.TestCase):
-
     @patch("random.randint")
     @patch("random.choice")
     @patch("random.seed")
@@ -46,7 +43,6 @@ class TestGetIndependentlyDeterministicRandomRotorInfo(unittest.TestCase):
 
 
 class TestGetHashOfStringInBytes(unittest.TestCase):
-
     @patch("hashlib.sha256")
     def test_valid_case(self, mock_sha256):
         # Arrange
@@ -66,7 +62,6 @@ class TestGetHashOfStringInBytes(unittest.TestCase):
 
 
 class TestGetNonDeterministicallyRandomInt(unittest.TestCase):
-
     @patch("random.randint")
     def test_valid_case(self, mock_randint):
         # Arrange
@@ -82,7 +77,6 @@ class TestGetNonDeterministicallyRandomInt(unittest.TestCase):
 
 
 class TestGetNonDeterministicallyRandomShuffled(unittest.TestCase):
-
     @patch("random.shuffle")
     def test_valid_case(self, mock_shuffle):
         # Arrange
@@ -99,7 +93,6 @@ class TestGetNonDeterministicallyRandomShuffled(unittest.TestCase):
 
 
 class TestShuffleForInput(unittest.TestCase):
-
     @patch("hashlib.sha256")
     @patch("random.Random")
     def test_valid_case(self, mock_random, mock_sha256):
@@ -130,7 +123,6 @@ class TestShuffleForInput(unittest.TestCase):
 
 
 class TestRandomIntForInput(unittest.TestCase):
-
     @patch("hashlib.sha256")
     @patch("random.Random")
     def test_valid_case(self, mock_random, mock_sha256):
@@ -156,7 +148,6 @@ class TestRandomIntForInput(unittest.TestCase):
 
 
 class TestStrengthenKey(unittest.TestCase):
-
     @patch("base64.b64decode")
     @patch("base64.b64encode")
     @patch("hashlib.pbkdf2_hmac")
@@ -322,9 +313,6 @@ class TestStrengthenKey(unittest.TestCase):
         mock_hmac.assert_not_called()
         mock_b64encode.assert_not_called()
         mock_b64decode.assert_not_called()
-
-
-# pylint: enable=missing-function-docstring, missing-module-docstring, missing-class-docstring
 
 
 if __name__ == "__main__":
